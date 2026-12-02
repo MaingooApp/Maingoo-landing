@@ -61,3 +61,17 @@ Puntos donde un cambio afecta a otro repositorio:
 - No dejes código muerto. Si un cambio deja sin uso un endpoint, un mensaje NATS, un método, un tipo, un componente, una ruta, un permiso o un texto, bórralo en ese mismo cambio, en todos los repositorios a los que llegue (servicio, gateway, app y panel) y con sus tests.
 - Informa siempre de la deuda técnica que encuentres o que dejes: atajos, fallos conocidos, tests que ya fallaban, dependencias vulnerables o configuración desalineada. La persona decide si se arregla en ese momento o se deja para después.
 - Si se deja para después, queda documentada en el código (`shortcut: <límite>, <cuándo arreglarlo> (SCRUM-<n>)`) y con su ticket en Jira, en el proyecto SCRUM. Sin ticket no se deja.
+
+### Complejidad del código
+
+Análisis de referencia: SCRUM-122 (Confluence «SCRUM-122 · Complejidad ciclomática y cognitiva del código»). Hasta la salida a producción no se refactoriza código que ya funciona: estas reglas solo evitan que se escriba más código así.
+
+- El código nuevo o reescrito cumple estos límites:
+  - Complejidad cognitiva de 15 como máximo por función.
+  - Tres niveles de bloques anidados como máximo, y lo mismo para `@if`/`@for`/`@switch` en plantillas.
+  - Funciones de 80 líneas como máximo y 5 parámetros como máximo; si hacen falta más, se pasa un objeto.
+  - Nada de cadenas `if / else if` por tipo, campo o acción: un manejador o un mapa por caso.
+  - La respuesta de un modelo o un JSON externo se valida con un esquema (zod, class-validator o el que ya use el repo), no con `typeof` y ternarios.
+  - Una clase o componente nuevo tiene una responsabilidad. No se añaden áreas nuevas a los servicios grandes (`ProductsService`, `InvoicesService`, `OpenAiService`, `CatalogService`, `PosSettingsComponent`, `PosTerminalComponent`); lo nuevo va en su propio servicio o componente.
+- Si una tarea toca una función, plantilla o clase que ya supera esos límites, no se refactoriza por iniciativa propia. Se informa al acabar (fichero, función y valor aproximado) y la persona decide: arreglarlo en ese cambio o dejarlo para después. Si se deja para después, sigue la regla de la deuda técnica: `shortcut:` en el código y ticket en Jira (SCRUM).
+- Añadir una rama a una función ya compleja cuenta como empeorarla: se avisa antes de hacerlo y se propone la alternativa (extraer la parte nueva a una función aparte).
