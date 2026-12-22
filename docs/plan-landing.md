@@ -10,7 +10,7 @@ Creado el 2026-10-25. Presentación de Maingoo: 2026-10-28.
   - Stack: Astro 5, Tailwind 3 (`@astrojs/tailwind`, `tailwind.config.ts`), npm.
   - `npm run dev` sirve `localhost:4321`; `npm run build` es la validación principal; `npm run check` lanza Astro check.
   - Normas propias en `AGENTS.md` del repo: copy en español, componentes en PascalCase y commits estilo `feat:`/`fix:` en español.
-- **Despliegue:** `.github/workflows` despliega por FTP a `maingoo.tech` (Hostinger) con cada push a la rama `production`. **Nunca hacer push** (ni a `main` ni a `production`). Commits solo locales en `main`; el usuario decide cuándo publicar.
+- **Despliegue:** Vercel despliega `maingoo.tech` con cada push a `main`. **Nunca hacer push** sin el visto bueno del usuario; él decide cuándo publicar.
 - **Landing actual (punto de partida):**
   - `src/pages/index.astro` lleva `Header`, `Hero`, `Features`, `Pricing`, `ContactCTA`, `FAQs` y `Footer`, más datos estructurados (Organization, SoftwareApplication, FAQPage). `Benefits.astro` existe pero no se usa.
   - Páginas legales: `cookies`, `politica-privacidad` y `terminos-servicio`. Se mantienen.

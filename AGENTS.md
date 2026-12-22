@@ -8,7 +8,7 @@ Feature videos: `FeatureClip.astro` looks for `public/videos/<clip>.webm|mp4` at
 
 Theme: `.dark` on `<html>` is the real dark mode. The inline script in `Layout.astro` sets it from `localStorage.darkMode` or the system preference, and the header toggle switches it. Every component styles both themes.
 
-Deployment: pushing to the `production` branch deploys `maingoo.tech` over FTP (`.github/workflows`). Never push without the owner's go-ahead.
+Deployment: Vercel deploys `maingoo.tech` from `main` on every push. Never push without the owner's go-ahead.
 
 ## Build, Test, and Development Commands
 
