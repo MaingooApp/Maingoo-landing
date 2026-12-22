@@ -1,0 +1,55 @@
+---
+// Lucía's 27 s ad under the hero. It only starts when the visitor presses play, with sound.
+---
+
+<section id="video" aria-labelledby="video-title" class="scroll-mt-24 pb-[72px] pt-14">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 md:px-8">
+    <div class="flex max-w-[760px] flex-col gap-3">
+      <h2 id="video-title" class="m-0 text-[30px] font-black leading-tight md:text-[40px]">Así se trabaja con Maingoo.</h2>
+      <p class="m-0 text-base leading-relaxed text-muted md:text-lg dark:text-zinc-400">
+        La caja, la cocina, las facturas, el equipo y las neveras, en una sola app. Te lo cuenta Lucía en 27 segundos.
+      </p>
+    </div>
+    <div class="relative aspect-video overflow-hidden rounded-2xl bg-deep shadow-[0_24px_60px_rgba(15,23,42,0.16)]">
+      <video
+        class="size-full object-cover"
+        preload="none"
+        playsinline
+        poster="/posters/anuncio.jpg"
+        aria-label="Vídeo de Maingoo: Lucía cuenta cómo se usa en un bar"
+        data-ad-video
+      >
+        <source src="/videos/anuncio.webm" type="video/webm" />
+        <source src="/videos/anuncio.mp4" type="video/mp4" />
+        <track kind="subtitles" src="/videos/anuncio.es.vtt" srclang="es" label="Español" />
+      </video>
+      <button
+        type="button"
+        class="group absolute inset-0 flex items-center justify-center bg-gradient-to-b from-transparent from-55% to-slate-900/55 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-400"
+        aria-label="Reproducir el vídeo de Maingoo, 27 segundos, con sonido"
+        data-ad-play
+      >
+        <span class="flex size-16 items-center justify-center rounded-full bg-brand-600 text-white shadow-[0_12px_32px_rgba(15,23,42,0.35)] transition-colors group-hover:bg-brand-700 md:size-24">
+          <svg class="size-7 md:size-10" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"></path></svg>
+        </span>
+        <span class="absolute bottom-3 left-3 flex items-center gap-2.5 text-sm font-bold text-white md:bottom-5 md:left-6 md:text-base">
+          <span class="inline-flex min-h-[30px] items-center rounded-full border border-white/50 bg-slate-900/45 px-3 text-[13px]">27 s</span>
+          <span class="hidden sm:inline">Con sonido · subtítulos disponibles</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The overlay hands over to the native controls on the first press.
+  const video = document.querySelector<HTMLVideoElement>("video[data-ad-video]");
+  const play = document.querySelector<HTMLButtonElement>("button[data-ad-play]");
+  play?.addEventListener("click", () => {
+    if (!video) return;
+    play.remove();
+    video.controls = true;
+    void video.play().catch(() => undefined);
+    video.focus();
+  });
+</script>
