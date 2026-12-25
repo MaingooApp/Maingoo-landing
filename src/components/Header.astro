@@ -1,4 +1,7 @@
 ---
+import ChristmasToggle from "./christmas/ChristmasToggle.astro";
+import SantaHat from "./christmas/SantaHat.astro";
+
 const links = [
   { href: "/#features", label: "Funciones" },
   { href: "/#pricing", label: "Precios" },
@@ -12,8 +15,9 @@ const links = [
 >
   <div class="mx-auto flex h-[72px] max-w-[1200px] items-center gap-6 px-5 md:px-8">
     <a href="/" class="flex items-center gap-2.5 text-ink no-underline dark:text-zinc-50">
-      <span class="flex size-10 items-center justify-center rounded-control bg-brand-50">
+      <span class="xmas-logo flex size-10 items-center justify-center rounded-control bg-brand-50">
         <img src="/maingoo_logo.svg" alt="" width="30" height="30" class="size-[30px] object-contain" />
+        <SantaHat />
       </span>
       <span class="text-xl font-bold">Maingoo</span>
     </a>
@@ -33,6 +37,7 @@ const links = [
 
     <span class="flex-1"></span>
 
+    <ChristmasToggle />
     <button
       id="theme-toggle"
       type="button"

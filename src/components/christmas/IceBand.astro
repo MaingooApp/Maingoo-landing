@@ -1,0 +1,31 @@
+---
+import { crystalArm, icicles } from "../../lib/christmas/frost";
+import { seeded } from "../../lib/christmas/random";
+import { pine } from "../../lib/christmas/street";
+
+// Ice for the sensors band: icicles above, crystals in the corners and a snowdrift below.
+const crystals = [
+  { x: "3%", y: "76%", size: 150 },
+  { x: "50%", y: "12%", size: 88 },
+  { x: "98%", y: "34%", size: 190 },
+];
+const arms = [0, 60, 120, 180, 240, 300];
+---
+
+<div class="xmas-only xmas-ice" aria-hidden="true">
+  {
+    crystals.map(({ x, y, size }) => (
+      <svg class="xmas-crystal" style={`left:${x};top:${y}`} width={size * 2} height={size * 2} viewBox={`${-size} ${-size} ${size * 2} ${size * 2}`}>
+        {arms.map((angle) => <path d={crystalArm(size * 0.95)} transform={`rotate(${angle})`} />)}
+      </svg>
+    ))
+  }
+  <svg class="xmas-icicles" width="3000" height="84" viewBox="0 0 3000 84">
+    <defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#a9d3ea" stop-opacity=".55"></stop></linearGradient></defs>
+    <path d={icicles(3000, seeded(31))} fill="url(#ice)"></path>
+  </svg>
+  <svg class="xmas-drift" width="3000" height="110" viewBox="0 0 3000 110">
+    <g set:html={[120, 176, 1330, 1388, 1900, 2380, 2440].map((x, i) => pine(x, 78, 58 + (i % 3) * 14)).join("")} />
+    <path class="drift" d="M0 72Q180 44 420 70T900 62T1400 74T1960 58T2500 72T3000 60V111H0z"></path>
+  </svg>
+</div>

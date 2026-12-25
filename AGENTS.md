@@ -8,6 +8,8 @@ Feature videos: `FeatureClip.astro` looks for `public/videos/<clip>.webm|mp4` at
 
 Theme: `.dark` on `<html>` is the real dark mode. The inline script in `Layout.astro` sets it from `localStorage.darkMode` or the system preference, and the header toggle switches it. Every component styles both themes.
 
+Christmas mode: from December 1 to January 6 the inline script in `Layout.astro` adds `xmas-season` (shows the snowflake button in the header) and `xmas` (turns the decoration on) to `<html>`, unless `localStorage.christmas` is `off`. The dates live only there. Everything hangs from `html.xmas` in `src/styles/christmas.css`; the pieces are in `src/components/christmas/` and the snow and drawings in `src/lib/christmas/`. The venues in `street.ts` follow the order of the businesses in the Hero headline: change both together. Moving parts must stay still with `prefers-reduced-motion`.
+
 Deployment: Vercel deploys `maingoo.tech` from `main` on every push. Never push without the owner's go-ahead.
 
 ## Build, Test, and Development Commands

@@ -1,4 +1,6 @@
 ---
+import ChristmasScene from "./christmas/ChristmasScene.astro";
+import Garland from "./christmas/Garland.astro";
 import FeatureClip from "./FeatureClip.astro";
 
 // Same business types as the contact form
@@ -11,7 +13,9 @@ const points = [
 ];
 ---
 
-<section aria-labelledby="hero-title" class="pb-14 pt-12 md:pb-16 md:pt-[72px]">
+<section aria-labelledby="hero-title" class="xmas-hero pb-14 pt-12 md:pb-16 md:pt-[72px]">
+  <ChristmasScene />
+  <Garland />
   <div class="mx-auto grid max-w-[1200px] items-center gap-10 px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14">
     <div class="flex flex-col gap-[22px]">
       <span
@@ -164,6 +168,7 @@ const points = [
       words[current].classList.replace("is-current", "is-leaving");
       words[next].classList.add("is-current");
       current = next;
+      document.dispatchEvent(new CustomEvent("maingoo:business", { detail: current }));
     }, 2200);
   }
 </script>

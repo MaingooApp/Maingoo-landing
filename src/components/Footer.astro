@@ -1,4 +1,7 @@
 ---
+import FooterScene from "./christmas/FooterScene.astro";
+import SantaHat from "./christmas/SantaHat.astro";
+
 const columns = [
   {
     title: "Producto",
@@ -28,16 +31,19 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-slate-200 bg-white pb-7 pt-12 dark:border-zinc-800 dark:bg-zinc-900">
+  <FooterScene />
   <div class="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 md:px-8">
     <div class="flex flex-wrap justify-between gap-8">
       <div class="flex max-w-[340px] flex-col gap-3">
         <span class="flex items-center gap-2.5">
-          <span class="flex size-10 items-center justify-center rounded-control bg-brand-50">
+          <span class="xmas-logo flex size-10 items-center justify-center rounded-control bg-brand-50">
             <img src="/maingoo_logo.svg" alt="" width="30" height="30" class="size-[30px] object-contain" />
+            <SantaHat />
           </span>
           <strong class="text-xl">Maingoo</strong>
         </span>
         <span class="text-[15px] text-muted dark:text-zinc-400">Gana tiempo. Maingoo hace el resto.</span>
+        <p class="xmas-only m-0 text-[15px] font-bold text-brand-700 dark:text-brand-300">Felices fiestas de parte del equipo de Maingoo.</p>
       </div>
       <nav aria-label="Pie de página" class="flex flex-wrap gap-12 text-[15px]">
         {

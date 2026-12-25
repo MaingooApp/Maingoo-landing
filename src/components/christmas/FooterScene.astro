@@ -1,0 +1,19 @@
+---
+import { pine } from "../../lib/christmas/street";
+---
+
+<div class="xmas-only xmas-footer" aria-hidden="true">
+  <svg width="3000" height="190" viewBox="0 0 3000 190">
+    <g set:html={[700, 770, 1010, 1066, 1910, 1960, 2030, 2300].map((x, i) => pine(x, 166, 70 + ((i * 29) % 52))).join("")} />
+    <path class="footer-drift" d="M0 162Q220 130 520 160T1080 152T1640 162T2200 146T2700 164T3000 150V191H0z"></path>
+    <g transform="translate(1790 56)">
+      <path d="M26 68L2 50M2 50l-8 2M2 50l0-9M84 68l24-20M108 48l9 1M108 48l-1-9" stroke="#5b4030" stroke-width="4" stroke-linecap="round" fill="none"></path>
+      <circle cx="55" cy="88" r="32" class="x-ball"></circle><circle cx="55" cy="46" r="22" class="x-ball"></circle>
+      <path d="M36 60q19 12 38 0l2 8q-21 12-42 0zM66 66l12 22-10 4-9-22z" fill="#c8363b"></path>
+      <circle cx="48" cy="42" r="2.6" fill="#193d3e"></circle><circle cx="63" cy="42" r="2.6" fill="#193d3e"></circle>
+      <path d="M56 47l18 4-18 3z" fill="#e8833a"></path>
+      <circle cx="55" cy="82" r="2.5" fill="#193d3e"></circle><circle cx="55" cy="94" r="2.5" fill="#193d3e"></circle>
+      <path d="M38 28V14a11 11 0 013-21 15 15 0 0128 0 11 11 0 013 21v14q-17 5-34 0z" fill="#5ea37d" stroke="#193d3e" stroke-width="4" stroke-linejoin="round"></path>
+    </g>
+  </svg>
+</div>

@@ -1,0 +1,19 @@
+---
+import { pine, snowLedge } from "../../lib/christmas/street";
+import { seeded } from "../../lib/christmas/random";
+const random = seeded(3);
+---
+
+<svg class="xmas-only xmas-mailbox" viewBox="0 0 460 330" aria-hidden="true">
+  <g set:html={pine(64, 296, 150) + pine(394, 300, 196) + pine(336, 304, 112)} />
+  <rect x="186" y="206" width="22" height="96" rx="3" fill="#6b4a33"></rect>
+  <path d="M112 214v-70a44 44 0 0144-44h106a44 44 0 0144 44v70z" fill="#c8363b"></path>
+  <path d="M112 214v-70a44 44 0 0188 0v70z" fill="#a82a30"></path>
+  <g class="xmas-letter"><path d="M132 128h62v44h-62z" fill="#fffaf0"></path><path d="M132 128l31 24 31-24" fill="none" stroke="#d9c7a8" stroke-width="3"></path><circle cx="163" cy="152" r="7" fill="#c8363b"></circle></g>
+  <path d="M122 160h68v44h-68z" fill="#8c2127"></path>
+  <path d="M122 160h68" stroke="#5e1519" stroke-width="5"></path>
+  <path d="M276 152v-46h26v18h-18v28z" fill="#f4c04e"></path>
+  <text x="252" y="190" text-anchor="middle" font-family="Lato, sans-serif" font-weight="900" font-size="19" fill="#fffaf0">Maingoo</text>
+  <g set:html={snowLedge(122, 104, 174, 20, random)} />
+  <path class="x-snow" d="M4 312q56-34 126-20 40-16 90-2 70-20 130 2 62-12 106 14 6 8-20 11-206 20-280 4-10 5-22-9z"></path>
+</svg>

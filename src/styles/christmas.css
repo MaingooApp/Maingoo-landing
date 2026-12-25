@@ -1,0 +1,279 @@
+/* Christmas mode: everything hangs from html.xmas, so removing the class leaves the normal page. */
+.xmas-only,
+.xmas-toggle {
+  display: none;
+}
+html.xmas-season .xmas-toggle {
+  display: flex;
+}
+html.xmas .xmas-toggle {
+  border-color: #c8363b;
+  color: #c8363b;
+}
+html.dark.xmas .xmas-toggle {
+  border-color: #f28b8d;
+  color: #f28b8d;
+}
+
+html.xmas {
+  --sky-1: #a9cbdf;
+  --sky-2: #d5e6ee;
+  --sky-3: #f7e6da;
+  --page: #e8f0f5;
+  --snow: #ffffff;
+  --snow-edge: #bcd2e0;
+  --hill-3: #c9dce7;
+  --hill-2: #dbe8ef;
+  --hill-1: #edf4f8;
+  --wood-3: #a5c2cd;
+  --wood-2: #7fa6a4;
+  --pine: #3b7358;
+  --roof: #59656f;
+  --night: 0%;
+  --glass: #f7d58d;
+}
+html.dark.xmas {
+  --sky-1: #050c18;
+  --sky-2: #0b1d2e;
+  --sky-3: #1c3a48;
+  --page: #0c1926;
+  --snow: #d9e8f3;
+  --snow-edge: #7f9db4;
+  --hill-3: #16303f;
+  --hill-2: #20404f;
+  --hill-1: #35596b;
+  --wood-3: #0f2531;
+  --wood-2: #102a2c;
+  --pine: #1c4838;
+  --roof: #27323d;
+  --night: 48%;
+  --glass: #b98a45;
+}
+html.xmas.xmas-season body {
+  background: var(--page);
+}
+
+/* Order: scene, falling snow, content, front snow, header */
+html.xmas main section > .mx-auto,
+html.xmas footer > .mx-auto {
+  position: relative;
+  z-index: 2;
+}
+html.xmas #snow-back,
+html.xmas #snow-front {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+html.xmas #snow-back { z-index: 1; }
+html.xmas #snow-front { z-index: 40; }
+
+/* Garland */
+html.xmas .xmas-garland {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.xmas-light { animation: xmas-twinkle 4.4s ease-in-out infinite; }
+@keyframes xmas-twinkle {
+  0%, 60%, 100% { opacity: 1; }
+  75% { opacity: 0.35; }
+}
+
+/* The robot swaps its chef hat for a Santa hat */
+html.xmas .xmas-logo { position: relative; }
+html.xmas .xmas-logo > img { clip-path: inset(41% 0 0 0); }
+html.xmas .xmas-hat {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: 52%;
+  width: 78%;
+  transform: translateX(-52%) rotate(-5deg);
+  pointer-events: none;
+}
+html.xmas .xmas-logo-chat .xmas-hat { bottom: 50%; width: 52%; }
+
+/* Hero scene */
+html.xmas main > div:first-child { margin-top: 72px; }
+html.xmas .xmas-hero { position: relative; padding-bottom: 330px; }
+html.xmas .xmas-scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-1), var(--sky-2) 48%, var(--sky-3) 82%);
+}
+.xmas-stars, .xmas-aurora { display: none; }
+html.dark .xmas-stars { display: block; position: absolute; inset: 0; fill: #e9f4ff; }
+.xmas-stars circle { animation: xmas-twinkle 5s ease-in-out infinite; }
+html.dark .xmas-aurora {
+  display: block;
+  position: absolute;
+  inset: -10% -10% 30%;
+  background:
+    radial-gradient(60% 34% at 30% 40%, rgb(94 200 145 / 0.34), transparent 70%),
+    radial-gradient(48% 26% at 72% 28%, rgb(70 170 190 / 0.3), transparent 70%),
+    radial-gradient(30% 22% at 52% 52%, rgb(141 210 172 / 0.22), transparent 70%);
+  filter: blur(18px);
+  animation: xmas-aurora 16s ease-in-out infinite alternate;
+}
+@keyframes xmas-aurora {
+  from { transform: translateX(-4%) skewX(-8deg); }
+  to { transform: translateX(5%) skewX(10deg) scaleY(1.15); }
+}
+.xmas-moon {
+  position: absolute;
+  top: 74px;
+  right: 5%;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 70px 34px rgb(255 246 226 / 0.75);
+}
+html.dark .xmas-moon {
+  background: radial-gradient(circle at 34% 38%, #cddbe4 0 9%, transparent 10%), radial-gradient(circle at 62% 60%, #d3e0e8 0 13%, transparent 14%), #eef5f9;
+  box-shadow: 0 0 80px 20px rgb(190 220 240 / 0.28);
+}
+.xmas-land { position: absolute; inset: auto 0 0; height: 430px; }
+.xmas-hills { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); }
+.hill-3 { fill: var(--hill-3); }
+.hill-2 { fill: var(--hill-2); }
+.hill-1 { fill: var(--hill-1); }
+.wood-3 { fill: var(--wood-3); }
+.wood-2 { fill: var(--wood-2); }
+.xmas-ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 62px;
+  background: linear-gradient(var(--snow), var(--page));
+}
+.xmas-street { position: absolute; bottom: 0; left: 0; transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.xmas-street svg { display: block; overflow: visible; }
+.x-paint { filter: brightness(calc(100% - var(--night))); }
+.x-snow { fill: var(--snow); stroke: var(--snow-edge); stroke-width: 0.8; }
+.x-roof { fill: var(--roof); }
+.x-pine { fill: var(--pine); }
+.x-frame { fill: #f3ead9; }
+html.dark .x-frame { fill: #8d8676; }
+.x-window { fill: var(--glass); transition: fill 0.7s; }
+.x-lit { fill: #ffdf8e; }
+.x-bars { stroke: rgb(70 48 26 / 0.5); stroke-width: 1.5; fill: none; }
+.x-iron { stroke: #26343a; stroke-width: 4; stroke-linecap: round; fill: none; }
+.x-halo { fill: url(#lamp); opacity: 0; }
+html.dark .x-halo { opacity: 0.7; }
+.x-icon { fill: none; stroke: #6d4a22; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.x-sign { fill: #fffaf0; font-family: Lato, sans-serif; font-weight: 900; text-anchor: middle; }
+.x-bulb { opacity: 0.55; transition: opacity 0.7s; }
+.x-smoke { fill: #fff; opacity: 0.5; animation: xmas-smoke 5s ease-out infinite; }
+html.dark .x-smoke { fill: #8fa9ba; }
+@keyframes xmas-smoke {
+  from { transform: translate(0, 8px) scale(0.5); opacity: 0; }
+  30% { opacity: 0.5; }
+  to { transform: translate(16px, -34px) scale(1.5); opacity: 0; }
+}
+.x-venue.is-open .x-window { fill: #ffe08a; }
+.x-venue.is-open .x-shop { fill: #fff0b8; }
+.x-venue.is-open .x-paint { filter: none; }
+.x-venue.is-open .x-bulb { opacity: 1; }
+.x-venue.is-open { filter: drop-shadow(0 0 16px rgb(255 206 110 / 0.75)); }
+.xmas-van { position: absolute; bottom: 4px; left: -260px; overflow: visible; animation: xmas-van 26s linear 3s infinite; }
+.x-beam { fill: #fff2bd; opacity: 0; }
+html.dark .x-beam { opacity: 0.3; }
+@keyframes xmas-van {
+  to { transform: translateX(calc(100vw + 520px)); }
+}
+
+/* Snow on the cards */
+html.xmas .xmas-cap {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  height: 46px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 26px;
+  transition: transform 14s cubic-bezier(0.1, 0.5, 0.3, 1);
+}
+.xmas-cap path { fill: var(--snow); stroke: var(--snow-edge); stroke-width: 1.2; }
+html.xmas .xmas-cap.is-shaken { transform: scaleY(0.12); transition-duration: 0.18s; }
+
+/* Steps: the numbers become baubles hanging from the card */
+html.xmas .xmas-bauble {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 26px 0 6px 4px;
+  font-size: 22px;
+  color: #fff;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.85) 0 5%, transparent 17%), radial-gradient(circle at 40% 34%, var(--ball), color-mix(in srgb, var(--ball) 58%, #000));
+  transform-origin: 50% -50px;
+  animation: xmas-swing 4.5s ease-in-out infinite alternate;
+}
+html.xmas li:nth-child(1) > .xmas-bauble { --ball: #c8363b; }
+html.xmas li:nth-child(2) > .xmas-bauble { --ball: #a8741a; animation-delay: -1.4s; }
+html.xmas li:nth-child(3) > .xmas-bauble { --ball: #2f7d58; animation-delay: -2.9s; }
+html.xmas .xmas-bauble::before { content: ""; position: absolute; bottom: 100%; left: 50%; width: 1.5px; height: 52px; background: #c9a24f; }
+html.xmas .xmas-bauble::after { content: ""; position: absolute; bottom: calc(100% - 3px); left: 50%; width: 16px; height: 9px; margin-left: -8px; border-radius: 3px 3px 1px 1px; background: #d9b25a; }
+@keyframes xmas-swing {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* Sensors band */
+html.xmas .xmas-frozen { position: relative; overflow: hidden; padding-top: 110px; padding-bottom: 150px; background: linear-gradient(#14343f, #1a3c34 60%, #21504a); }
+html.dark.xmas .xmas-frozen { background: linear-gradient(#0a1c28, #10211a 60%, #17392f); }
+html.xmas .xmas-ice { display: block; position: absolute; inset: 0; }
+.xmas-crystal { position: absolute; transform: translate(-50%, -50%); fill: none; stroke: #cdeaf6; stroke-width: 2; stroke-linecap: round; opacity: 0.26; }
+.xmas-crystal path { vector-effect: non-scaling-stroke; }
+.xmas-icicles { position: absolute; top: 0; left: 0; }
+.xmas-drift { position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%); }
+.drift { fill: var(--page); }
+
+/* Beta plan wrapped as a present */
+html.xmas .xmas-gift { position: relative; }
+html.xmas .xmas-bow { display: block; position: absolute; top: -16px; right: -16px; width: 158px; z-index: 4; pointer-events: none; }
+@media (max-width: 480px) { html.xmas .xmas-bow { width: 112px; } }
+
+@media (min-width: 1024px) {
+  html.xmas .xmas-mailbox { display: block; width: 100%; max-width: 440px; margin-top: 28px; }
+}
+.xmas-letter { animation: xmas-letter 5s ease-in-out infinite alternate; }
+@keyframes xmas-letter {
+  0%, 30% { transform: translateY(-16px); }
+  70%, 100% { transform: translateY(14px); }
+}
+
+/* Footer */
+html.xmas footer { position: relative; margin-top: 150px; border-top: 0; }
+html.xmas .xmas-footer { display: block; position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: 190px; overflow: hidden; }
+.xmas-footer svg { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+.footer-drift { fill: #fff; }
+html.dark .footer-drift { fill: #18181b; }
+.x-ball { fill: var(--snow); stroke: var(--snow-edge); stroke-width: 2; }
+html.xmas p.xmas-only { display: block; }
+
+@media (max-width: 767px) {
+  html.xmas .xmas-hero { padding-bottom: 290px; }
+  .xmas-moon { width: 60px; height: 60px; top: 66px; }
+  .xmas-land { transform: scale(0.86); transform-origin: 50% 100%; left: -9%; right: -9%; }
+  .xmas-footer svg { left: 34%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-only, .xmas-only *, .xmas-bauble { animation: none !important; transition: none !important; }
+  html.xmas .xmas-van { left: 12%; }
+  html.xmas .x-smoke { opacity: 0.25; }
+}

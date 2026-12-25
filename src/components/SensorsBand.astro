@@ -1,4 +1,6 @@
 ---
+import IceBand from "./christmas/IceBand.astro";
+
 // Example readings to illustrate the feature; they are not live data.
 const sensors = [
   { name: "Cámara de carne", range: "0 a 4 °C", temp: "3,2 °C", state: "En rango", ok: true },
@@ -8,7 +10,8 @@ const sensors = [
 const tags = ["Lecturas cada minuto", "Alertas al momento", "Registro PDF del mes"];
 ---
 
-<section aria-labelledby="sensors-title" class="bg-deep py-[72px] text-white dark:bg-brand-950">
+<section aria-labelledby="sensors-title" class="xmas-frozen bg-deep py-[72px] text-white dark:bg-brand-950">
+  <IceBand />
   <div class="mx-auto grid max-w-[1200px] items-center gap-8 px-5 md:px-8 lg:grid-cols-2 lg:gap-12">
     <div class="flex flex-col gap-[18px]">
       <span class="text-[13px] font-black uppercase tracking-[0.08em] text-brand-200">APPCC y sensores</span>
@@ -30,7 +33,7 @@ const tags = ["Lecturas cada minuto", "Alertas al momento", "Registro PDF del me
     <ul class="m-0 flex list-none flex-col gap-3 p-0" aria-label="Ejemplo de sensores">
       {
         sensors.map((sensor) => (
-          <li class="flex items-center gap-3.5 rounded-card bg-white px-[18px] py-4 text-ink">
+          <li data-snow class="flex items-center gap-3.5 rounded-card bg-white px-[18px] py-4 text-ink">
             <span
               class:list={[
                 "flex size-11 shrink-0 items-center justify-center rounded-xl",

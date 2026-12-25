@@ -1,5 +1,5 @@
 ---
-
+import SantaHat from "./christmas/SantaHat.astro";
 ---
 
 <!-- Chat Widget -->
@@ -7,10 +7,11 @@
   <!-- Botón Burbuja Flotante -->
   <button
     id="chat-toggle"
-    class="w-14 h-14 sm:w-16 sm:h-16 bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center hover:scale-110"
+    class="xmas-logo xmas-logo-chat w-14 h-14 sm:w-16 sm:h-16 bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 flex items-center justify-center hover:scale-110"
     aria-label="Abrir chat de Maingoo IA"
   >
     <img src="/maingoo_logo.svg" alt="Chat IA" class="w-7 h-7 sm:w-8 sm:h-8" />
+    <SantaHat />
   </button>
 
   <!-- Chat Window -->
